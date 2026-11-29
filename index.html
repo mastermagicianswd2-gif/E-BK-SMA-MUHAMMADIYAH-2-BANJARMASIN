@@ -206,7 +206,7 @@
                 <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs group-hover:bg-amber-500 group-hover:text-white transition-all"><i class="fa-solid fa-puzzle-piece"></i></span>
                 <span class="flex-1">
                   <span class="block text-xs font-bold text-slate-800">Tes Bakat</span>
-                  <span class="block text-[10px] text-slate-500">Tes Bakat (Kecerdasan Majemuk) Howard Gardner</span>
+                  <span class="block text-[10px] text-slate-500">Kecerdasan majemuk (80 butir)</span>
                 </span>
               </button>
               <button onclick="openAsesmen('gaya')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-sky-50 flex items-center space-x-3 group transition-all">
@@ -303,7 +303,7 @@
           </h1>
 
           <p id="hero-text-caption" class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
-            Ruang aman, nyaman, dan profesional untuk membimbing potensi pribadi, sosial, belajar, dan karir peserta didik.
+            Ruang aman, nyaman, dan profesional untuk membimbing potensi pribadi, sosial, belajar, dan karir peserta didik berlandaskan nilai-nilai Islami.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -461,6 +461,124 @@
         </div>
       </div>
 
+      <!-- Galeri Prestasi Siswa (tampil di Beranda jika sudah ada berita) -->
+      <div id="prestasi-home-wrap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Galeri Prestasi Siswa</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Bangga atas Prestasi Siswa Kita</h2>
+            </div>
+            <a id="prestasi-home-all-btn" href="#prestasi" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all flex items-center justify-center space-x-2">
+              <span>Lihat Semua Prestasi</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+          <div id="prestasi-home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="tab-prestasi" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+      <!-- ===== DAFTAR GALERI PRESTASI ===== -->
+      <div id="prestasi-view-list" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Galeri Prestasi Siswa</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kabar Prestasi Peserta Didik</h2>
+          <p class="text-slate-500 text-sm">Kumpulan capaian membanggakan siswa SMA Muhammadiyah 2 Banjarmasin.</p>
+        </div>
+
+        <div class="relative max-w-md mx-auto">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="prestasi-search" oninput="renderPrestasiList(true)" placeholder="Cari prestasi..." class="w-full pl-9 pr-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div id="prestasi-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="text-center">
+          <button id="prestasi-more-btn" onclick="prestasiShowMore()" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all">
+            <i class="fa-solid fa-angles-down mr-1.5"></i> Muat Lebih Banyak
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== MEMUAT ===== -->
+      <div id="prestasi-view-loading" class="hidden max-w-3xl mx-auto w-full space-y-4 animate-pulse">
+        <div class="h-3 w-40 bg-slate-200 rounded"></div>
+        <div class="h-9 w-3/4 bg-slate-200 rounded-xl"></div>
+        <div class="h-72 w-full bg-slate-200 rounded-3xl"></div>
+        <div class="h-3 w-full bg-slate-200 rounded"></div>
+        <div class="h-3 w-5/6 bg-slate-200 rounded"></div>
+      </div>
+
+      <!-- ===== BERITA TIDAK DITEMUKAN ===== -->
+      <div id="prestasi-view-notfound" class="hidden max-w-xl mx-auto w-full">
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-sm text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+            <i class="fa-regular fa-newspaper"></i>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Berita tidak ditemukan</h2>
+          <p class="text-xs text-slate-500 leading-relaxed">Berita prestasi ini mungkin sudah dihapus atau tidak lagi ditayangkan.</p>
+          <a href="#prestasi" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Galeri
+          </a>
+        </div>
+      </div>
+
+      <!-- ===== HALAMAN BERITA (SELENGKAPNYA) ===== -->
+      <article id="prestasi-view-detail" class="hidden max-w-3xl mx-auto w-full space-y-6">
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs text-slate-400" aria-label="Breadcrumb">
+          <a href="javascript:void(0)" onclick="showTab('beranda')" class="font-medium hover:text-sky-600 transition-colors">Beranda</a>
+          <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          <a href="#prestasi" class="font-medium hover:text-sky-600 transition-colors">Galeri Prestasi</a>
+          <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          <span id="prestasi-bc-title" class="text-slate-500 truncate max-w-[200px] sm:max-w-sm"></span>
+        </nav>
+
+        <header class="space-y-3">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 text-[11px] font-bold">
+            <i class="fa-solid fa-trophy mr-1.5"></i> Prestasi Siswa
+          </span>
+          <h1 id="prestasi-d-judul" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight break-words"></h1>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+            <span><i class="fa-regular fa-calendar mr-1.5"></i><span id="prestasi-d-tanggal"></span></span>
+            <span><i class="fa-regular fa-user mr-1.5"></i>Oleh: <span id="prestasi-d-penulis"></span></span>
+            <span><i class="fa-regular fa-clock mr-1.5"></i><span id="prestasi-d-baca"></span></span>
+          </div>
+        </header>
+
+        <figure id="prestasi-d-fig" class="hidden">
+          <img id="prestasi-d-img" src="" alt="" referrerpolicy="no-referrer" class="w-full max-h-[560px] object-contain bg-slate-100 rounded-3xl border border-slate-200/90" onerror="document.getElementById('prestasi-d-fig').classList.add('hidden')">
+        </figure>
+
+        <div id="prestasi-d-isi" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-4 break-words"></div>
+
+        <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Bagikan:</span>
+          <button onclick="sharePrestasi('wa')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition-all flex items-center space-x-1.5">
+            <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+          </button>
+          <button onclick="sharePrestasi('copy')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center space-x-1.5">
+            <i class="fa-regular fa-copy"></i><span>Salin Tautan</span>
+          </button>
+        </div>
+
+        <div>
+          <a href="#prestasi" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Galeri Prestasi
+          </a>
+        </div>
+
+        <div id="prestasi-related-wrap" class="hidden pt-6 border-t border-slate-200 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Prestasi Lainnya</h3>
+          <div id="prestasi-related-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+      </article>
     </section>
 
     <section id="tab-layanan" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -508,8 +626,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pusat Sumber Belajar</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Materi dan Infromasi</h2>
-          <p class="text-slate-500 text-sm mt-1">Pusat Materi, Informasi, dan Media Bimbingan dan Konseling.</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Materi, Infromasi, dan Assesmen</h2>
+          <p class="text-slate-500 text-sm mt-1">Pusat Materi, Informasi, Media, dan Assesmen Bimbingan dan Konseling.</p>
         </div>
 
         <!-- Kolom Pencarian Materi -->
@@ -799,6 +917,10 @@
             <i class="fa-solid fa-bullhorn"></i>
             <span>Popup Pengumuman</span>
           </button>
+          <button onclick="switchAdminTab('prestasi')" id="admin-tab-btn-prestasi" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center space-x-2">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Galeri Prestasi</span>
+          </button>
         </div>
 
         <!-- Sub-Tab A: Kelola Konten -->
@@ -871,6 +993,36 @@
                 <tbody id="table-admin-konseling" class="divide-y divide-slate-100">
                   <!-- Data konseling admin dirender dinamis -->
                 </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab E: Galeri Prestasi Siswa -->
+        <div id="admin-subtab-prestasi" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Galeri Prestasi Siswa</h3>
+              <p class="text-xs text-slate-500">Berita prestasi tampil di Beranda dan punya halaman "Selengkapnya" sendiri.</p>
+            </div>
+            <button onclick="openPrestasiForm()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all flex items-center space-x-2">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah Berita Prestasi</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200/80 text-slate-500 font-bold uppercase tracking-wider">
+                  <tr>
+                    <th class="py-3.5 px-4">Berita</th>
+                    <th class="py-3.5 px-4">Tanggal</th>
+                    <th class="py-3.5 px-4 text-center">Status</th>
+                    <th class="py-3.5 px-4 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-admin-prestasi" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -1466,6 +1618,57 @@
     </div>
   </div>
 
+  <!-- MODAL: FORM BERITA PRESTASI (Guru BK) -->
+  <div id="modal-prestasi-form" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="prestasi-form-title" class="font-bold text-slate-900 text-base">Tambah Berita Prestasi</h3>
+        <button onclick="closePrestasiForm()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+
+      <form id="form-prestasi" onsubmit="handleSavePrestasiForm(event)" class="space-y-4">
+        <input type="hidden" id="pr-id" value="">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Berita <span class="text-rose-500">*</span></label>
+          <input type="text" id="pr-judul" required maxlength="150" placeholder="Contoh: Siswa SMA Muhammadiyah 2 Juara 1 Lomba Karya Tulis" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Kegiatan / Prestasi</label>
+          <input type="date" id="pr-tanggal" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Berita <span class="text-rose-500">*</span></label>
+          <textarea id="pr-isi" required maxlength="6000" rows="9" placeholder="Tulis isi berita prestasi. Pisahkan paragraf dengan satu baris kosong." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none resize-y"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Prestasi</label>
+          <input type="file" id="pr-foto-file" accept="image/*" onchange="handlePrestasiImageSelect(event)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-sky-50 file:text-sky-700 file:font-semibold file:text-xs hover:file:bg-sky-100">
+          <div id="pr-foto-preview-box" class="hidden mt-2 p-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <img id="pr-foto-preview-img" src="" alt="Pratinjau foto" referrerpolicy="no-referrer" class="w-full max-h-52 object-contain rounded-lg">
+            <button type="button" onclick="clearPrestasiImage()" class="mt-2 text-[11px] font-semibold text-rose-600 hover:text-rose-700"><i class="fa-solid fa-trash mr-1"></i>Hapus foto</button>
+          </div>
+        </div>
+
+        <label class="flex items-center space-x-2.5 cursor-pointer">
+          <input type="checkbox" id="pr-tayang" checked class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+          <span class="text-xs font-semibold text-slate-700">Tayangkan di galeri</span>
+        </label>
+
+        <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closePrestasiForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all">Batal</button>
+          <button type="submit" id="pr-submit-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all flex items-center space-x-2">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Berita</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notifikasi Elegan -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
@@ -2015,7 +2218,7 @@
     }
 
     function showTab(tabName) {
-      const tabs = ['beranda', 'layanan', 'materi', 'assesmen', 'konseling', 'admin'];
+      const tabs = ['beranda', 'layanan', 'materi', 'assesmen', 'prestasi', 'konseling', 'admin'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         if (sec) sec.classList.add('hidden');
@@ -2054,6 +2257,12 @@
         } else {
           targetBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold text-sky-600 bg-sky-50 transition-all flex items-center space-x-2';
         }
+      }
+
+      // Keluar dari halaman Galeri Prestasi: bersihkan alamat (#prestasi...) dan judul tab
+      if (tabName !== 'prestasi') {
+        if (/^#prestasi/.test(location.hash || '')) history.replaceState(null, '', location.pathname + location.search);
+        if (document.title !== PRESTASI_BASE_TITLE) document.title = PRESTASI_BASE_TITLE;
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3008,6 +3217,7 @@
           if (result.konseling) konselingData = result.konseling;
           if (result.spreadsheetUrl) spreadsheetUrl = result.spreadsheetUrl;
           if (Array.isArray(result.popups)) popupAdminList = result.popups;
+          if (Array.isArray(result.prestasi)) { prestasiAdminList = result.prestasi; renderAdminPrestasiTable(); }
           if (result.settings) {
             applySiteSettings(result.settings);
             localStorage.setItem('ebk_settings', JSON.stringify(result.settings));
@@ -3067,7 +3277,7 @@
     }
 
     function switchAdminTab(subTab) {
-      const tabs = ['konten', 'konseling', 'tema', 'popup'];
+      const tabs = ['konten', 'konseling', 'tema', 'popup', 'prestasi'];
       tabs.forEach(t => {
         document.getElementById(`admin-subtab-${t}`).classList.add('hidden');
         document.getElementById(`admin-tab-btn-${t}`).className = 'shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center space-x-2';
@@ -3089,6 +3299,8 @@
         renderAdminKontenTable();
       } else if (subTab === 'popup') {
         renderAdminPopupTable();
+      } else if (subTab === 'prestasi') {
+        renderAdminPrestasiTable();
       }
     }
 
@@ -4421,6 +4633,9 @@
 
       // Popup terakhir langsung tampil dari cache (tanpa menunggu server), lalu disinkronkan
       showCachedPopups();
+      loadPrestasiCache();
+      renderPrestasiHome();
+      setTimeout(() => { if (!prestasiLoaded) { prestasiLoaded = true; renderPrestasiHome(); } }, 12000);
 
       if (isBackendConnected()) {
         try {
@@ -4446,6 +4661,9 @@
             if (Array.isArray(result.popups)) {
               syncPopupFromServer(result.popups);
             }
+            if (Array.isArray(result.prestasi)) {
+              setPrestasiData(result.prestasi, true);
+            }
           } else {
             updateConnectionStatusUI(false, 'Apps Script menjawab error: ' + (result.message || 'tidak diketahui'));
           }
@@ -4461,6 +4679,488 @@
       }
     }
 
+
+    // =========================================================================
+    // 🏆 GALERI PRESTASI SISWA — tampil di Beranda, halaman daftar, dan halaman berita (Selengkapnya)
+    // Alamat berita memakai hash: #prestasi (daftar) dan #prestasi/ID (berita), sehingga bisa dibagikan
+    // dan tombol "kembali" browser berfungsi.
+    // =========================================================================
+    const PRESTASI_CACHE_KEY = 'ebk_prestasi_cache';
+    const PRESTASI_BASE_TITLE = document.title;
+    const PRESTASI_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    let prestasiList = [];          // yang tayang (publik)
+    let prestasiAdminList = [];     // semua (Guru BK)
+    let prestasiLoaded = false;     // data sudah diterima (cache/server)
+    let prestasiServerDone = false; // data server sudah tiba
+    let prestasiVisible = 9;
+    let prestasiCurrentId = '';
+
+    // Foto yang sedang diedit di form admin
+    let prImgBase64 = '';
+    let prImgName = '';
+    let prImgMime = '';
+    let prImgExisting = '';
+    let prImgRemove = false;
+
+    /* ---------- Util ---------- */
+    function formatPrestasiDate(str) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+      if (!m) return '';
+      return `${parseInt(m[3], 10)} ${PRESTASI_BULAN[parseInt(m[2], 10) - 1]} ${m[1]}`;
+    }
+
+    function prestasiExcerpt(isi, n) {
+      const t = String(isi || '').replace(/\s+/g, ' ').trim();
+      return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
+    }
+
+    function prestasiReadMinutes(isi) {
+      const words = String(isi || '').trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 200));
+    }
+
+    function prestasiImgOk(u) {
+      return typeof u === 'string' && /^https:\/\//i.test(u);
+    }
+
+    function prestasiTodayLocal() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
+    // Teks berita -> paragraf aman (HTML di-escape), tautan http(s) otomatis bisa diklik
+    function prestasiFormatBody(text) {
+      const esc = escapeHtml(text);
+      const linked = esc.replace(/(https?:\/\/[^\s<>"']+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="text-sky-600 underline break-all">${u}</a>`);
+      return linked.split(/\n{2,}/).map(par => `<p>${par.replace(/\n/g, '<br>')}</p>`).join('');
+    }
+
+    function prestasiCardHtml(p) {
+      const id = escapeHtml(p.id);
+      const img = prestasiImgOk(p.gambar)
+        ? `<img src="${escapeHtml(p.gambar)}" alt="${escapeHtml(p.judul)}" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'">`
+        : '';
+      return `
+        <article onclick="openPrestasiDetail('${id}')" class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:shadow-xl hover:shadow-sky-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-sky-100 to-slate-100 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center text-sky-300 text-4xl"><i class="fa-solid fa-trophy"></i></div>
+            ${img}
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-bold shadow inline-flex items-center">
+              <i class="fa-solid fa-trophy mr-1"></i> Prestasi
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-[11px] text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(formatPrestasiDate(p.tanggal) || '-')}</p>
+            <h3 class="font-bold text-slate-900 text-base leading-snug mt-1.5 line-clamp-2 break-words">${escapeHtml(p.judul)}</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mt-2 line-clamp-3 break-words">${escapeHtml(prestasiExcerpt(p.isi, 150))}</p>
+            <div class="mt-auto pt-4">
+              <a href="#prestasi/${id}" onclick="event.stopPropagation()" class="text-xs font-bold text-sky-600 hover:text-sky-700 inline-flex items-center">
+                Selengkapnya <i class="fa-solid fa-arrow-right ml-1.5 text-[10px] group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    /* ---------- Data publik ---------- */
+    function setPrestasiData(list, fromServer) {
+      prestasiList = (Array.isArray(list) ? list : []).filter(p => p && p.id);
+      prestasiLoaded = true;
+      if (fromServer) {
+        prestasiServerDone = true;
+        try { localStorage.setItem(PRESTASI_CACHE_KEY, JSON.stringify(prestasiList)); } catch (e) {}
+      }
+      renderPrestasiHome();
+      refreshPrestasiViews();
+    }
+
+    function loadPrestasiCache() {
+      try {
+        const c = JSON.parse(localStorage.getItem(PRESTASI_CACHE_KEY) || '[]');
+        if (Array.isArray(c) && c.length) setPrestasiData(c, false);
+      } catch (e) {}
+    }
+
+    /* ---------- Beranda ---------- */
+    function renderPrestasiHome() {
+      const grid = document.getElementById('prestasi-home-grid');
+      const allBtn = document.getElementById('prestasi-home-all-btn');
+      if (!grid) return;
+      const items = prestasiList.slice(0, 6);
+
+      if (items.length) {
+        grid.innerHTML = items.map(prestasiCardHtml).join('');
+        if (allBtn) allBtn.classList.remove('hidden');
+        return;
+      }
+      if (allBtn) allBtn.classList.add('hidden');
+
+      // Belum ada data: kerangka selama memuat dari server, pesan kosong setelahnya
+      if (!prestasiLoaded && isBackendConnected()) {
+        grid.innerHTML = [1, 2, 3].map(() => `
+          <div class="rounded-2xl border border-slate-200/90 overflow-hidden animate-pulse">
+            <div class="aspect-[16/10] bg-slate-200"></div>
+            <div class="p-5 space-y-2.5">
+              <div class="h-2.5 w-24 bg-slate-200 rounded"></div>
+              <div class="h-4 w-5/6 bg-slate-200 rounded"></div>
+              <div class="h-3 w-full bg-slate-200 rounded"></div>
+            </div>
+          </div>`).join('');
+      } else {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-400 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
+            <i class="fa-solid fa-trophy text-3xl mb-2 text-slate-300"></i>
+            <p class="text-xs font-semibold">Belum ada berita prestasi yang ditayangkan.</p>
+            <p class="text-[10px] mt-1">Prestasi siswa yang diunggah Guru BK akan tampil di sini.</p>
+          </div>`;
+      }
+    }
+
+    /* ---------- Halaman daftar ---------- */
+    function prestasiFiltered() {
+      const q = (document.getElementById('prestasi-search') || { value: '' }).value.trim().toLowerCase();
+      if (!q) return prestasiList;
+      return prestasiList.filter(p => (p.judul || '').toLowerCase().includes(q) || (p.isi || '').toLowerCase().includes(q));
+    }
+
+    function renderPrestasiList(resetPaging) {
+      const grid = document.getElementById('prestasi-list-grid');
+      const more = document.getElementById('prestasi-more-btn');
+      if (!grid) return;
+      if (resetPaging) prestasiVisible = 9;
+      const all = prestasiFiltered();
+      const items = all.slice(0, prestasiVisible);
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full py-14 text-center text-slate-400 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
+            <i class="fa-solid fa-trophy text-3xl mb-2 text-slate-300"></i>
+            <p class="text-xs font-semibold">${prestasiLoaded ? 'Belum ada berita prestasi yang ditayangkan.' : 'Memuat berita prestasi...'}</p>
+          </div>`;
+      } else {
+        grid.innerHTML = items.map(prestasiCardHtml).join('');
+      }
+      if (more) more.classList.toggle('hidden', all.length <= prestasiVisible);
+    }
+
+    function prestasiShowMore() {
+      prestasiVisible += 9;
+      renderPrestasiList(false);
+    }
+
+    /* ---------- Halaman berita (Selengkapnya) ---------- */
+    function showPrestasiView(v) {
+      ['list', 'detail', 'loading', 'notfound'].forEach(x => {
+        const el = document.getElementById(`prestasi-view-${x}`);
+        if (el) el.classList.toggle('hidden', x !== v);
+      });
+    }
+
+    function renderPrestasiDetail(id) {
+      prestasiCurrentId = id;
+      const p = prestasiList.find(x => x.id === id);
+
+      if (!p) {
+        // Belum ada data: tampilkan kerangka; data tiba -> dirender ulang. Sudah dari server tapi tidak ada -> tidak ditemukan.
+        showPrestasiView(prestasiServerDone ? 'notfound' : 'loading');
+        document.title = PRESTASI_BASE_TITLE;
+        return;
+      }
+
+      document.title = `${p.judul} | ${PRESTASI_BASE_TITLE}`;
+      document.getElementById('prestasi-bc-title').textContent = p.judul;
+      document.getElementById('prestasi-d-judul').textContent = p.judul;
+      document.getElementById('prestasi-d-tanggal').textContent = formatPrestasiDate(p.tanggal) || '-';
+      document.getElementById('prestasi-d-penulis').textContent = p.penulis || 'Guru BK';
+      document.getElementById('prestasi-d-baca').textContent = `± ${prestasiReadMinutes(p.isi)} menit baca`;
+      document.getElementById('prestasi-d-isi').innerHTML = prestasiFormatBody(p.isi);
+
+      const fig = document.getElementById('prestasi-d-fig');
+      const img = document.getElementById('prestasi-d-img');
+      if (prestasiImgOk(p.gambar)) {
+        img.alt = p.judul;
+        img.src = p.gambar;
+        fig.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        fig.classList.add('hidden');
+      }
+
+      const others = prestasiList.filter(x => x.id !== id).slice(0, 3);
+      const relWrap = document.getElementById('prestasi-related-wrap');
+      document.getElementById('prestasi-related-grid').innerHTML = others.map(prestasiCardHtml).join('');
+      relWrap.classList.toggle('hidden', !others.length);
+
+      showPrestasiView('detail');
+    }
+
+    function openPrestasiDetail(id) {
+      location.hash = '#prestasi/' + id;
+    }
+
+    function prestasiShareUrl() {
+      return location.origin + location.pathname + '#prestasi/' + prestasiCurrentId;
+    }
+
+    function sharePrestasi(kind) {
+      const p = prestasiList.find(x => x.id === prestasiCurrentId);
+      const url = prestasiShareUrl();
+      if (kind === 'wa') {
+        const text = `${p ? p.judul : 'Prestasi Siswa'}\n${url}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        return;
+      }
+      const done = () => showToast('Tautan berita berhasil disalin.', 'success');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, () => showToast('Gagal menyalin tautan. Salin dari bilah alamat browser.', 'error'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { showToast('Gagal menyalin tautan.', 'error'); }
+        ta.remove();
+      }
+    }
+
+    // Perbarui tampilan yang sedang terbuka saat data berubah (tanpa lompat ke atas halaman)
+    function refreshPrestasiViews() {
+      const tab = document.getElementById('tab-prestasi');
+      if (!tab || tab.classList.contains('hidden')) return;
+      const m = /^#prestasi\/([A-Za-z0-9_-]+)$/.exec(location.hash || '');
+      if (m) renderPrestasiDetail(m[1]);
+      else renderPrestasiList(false);
+    }
+
+    /* ---------- Routing hash ---------- */
+    function routePrestasiHash() {
+      const h = location.hash || '';
+      const tab = document.getElementById('tab-prestasi');
+      if (!tab) return;
+      const m = /^#prestasi\/([A-Za-z0-9_-]+)$/.exec(h);
+
+      if (m) {
+        if (tab.classList.contains('hidden')) showTab('prestasi');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderPrestasiDetail(m[1]);
+        return;
+      }
+      if (h === '#prestasi') {
+        if (tab.classList.contains('hidden')) showTab('prestasi');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.title = PRESTASI_BASE_TITLE;
+        showPrestasiView('list');
+        renderPrestasiList(true);
+        return;
+      }
+      // Hash lain/kosong (mis. tombol "kembali" browser): keluar dari halaman prestasi
+      if (!tab.classList.contains('hidden')) showTab('beranda');
+    }
+
+    window.addEventListener('hashchange', routePrestasiHash);
+    document.addEventListener('DOMContentLoaded', () => {
+      if (/^#prestasi/.test(location.hash || '')) routePrestasiHash();
+    });
+
+    /* ---------- Sisi Guru BK: kelola berita prestasi ---------- */
+    function renderAdminPrestasiTable() {
+      const tbody = document.getElementById('table-admin-prestasi');
+      if (!tbody) return;
+      if (!prestasiAdminList.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-10 px-4 text-center text-slate-400">Belum ada berita prestasi. Klik "Tambah Berita Prestasi" untuk menambahkan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = prestasiAdminList.map(p => {
+        const id = escapeHtml(p.id);
+        const thumb = prestasiImgOk(p.gambar)
+          ? `<img src="${escapeHtml(p.gambar)}" alt="" referrerpolicy="no-referrer" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-slate-200">`
+          : `<span class="w-12 h-12 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy"></i></span>`;
+        const status = p.tayang
+          ? '<span class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700">Tayang</span>'
+          : '<span class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500">Disembunyikan</span>';
+        return `
+          <tr class="hover:bg-slate-50/60 transition-colors align-top">
+            <td class="py-3.5 px-4 max-w-xs">
+              <div class="flex items-start gap-2.5">
+                ${thumb}
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-900 break-words">${escapeHtml(p.judul)}</p>
+                  <p class="text-slate-500 mt-0.5 break-words">${escapeHtml(prestasiExcerpt(p.isi, 80))}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(formatPrestasiDate(p.tanggal) || '-')}</td>
+            <td class="py-3.5 px-4 text-center">${status}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center justify-center space-x-1.5">
+                <button onclick="lihatPrestasiAdmin('${id}')" title="Lihat halaman berita" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-700 transition-all"><i class="fa-solid fa-eye"></i></button>
+                <button onclick="togglePrestasiTayang('${id}')" title="${p.tayang ? 'Sembunyikan' : 'Tayangkan'}" class="w-8 h-8 rounded-lg ${p.tayang ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'} transition-all"><i class="fa-solid ${p.tayang ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
+                <button onclick="openPrestasiForm('${id}')" title="Ubah" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 transition-all"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="hapusPrestasi('${id}')" title="Hapus" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 transition-all"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function syncPrestasiFromAdmin() {
+      // Guru BK langsung melihat hasilnya di situs tanpa menunggu muat ulang
+      setPrestasiData(prestasiAdminList.filter(p => p.tayang), true);
+      renderAdminPrestasiTable();
+    }
+
+    function lihatPrestasiAdmin(id) {
+      const p = prestasiAdminList.find(x => x.id === id);
+      if (!p) return;
+      if (!p.tayang) {
+        showToast('Berita ini sedang disembunyikan. Tayangkan dulu agar halamannya bisa dilihat.', 'error');
+        return;
+      }
+      openPrestasiDetail(id);
+    }
+
+    function showPrImgPreview(src) {
+      const box = document.getElementById('pr-foto-preview-box');
+      const img = document.getElementById('pr-foto-preview-img');
+      if (src) { img.src = src; box.classList.remove('hidden'); }
+      else { img.removeAttribute('src'); box.classList.add('hidden'); }
+    }
+
+    function openPrestasiForm(id) {
+      const p = id ? prestasiAdminList.find(x => x.id === id) : null;
+      document.getElementById('prestasi-form-title').textContent = p ? 'Ubah Berita Prestasi' : 'Tambah Berita Prestasi';
+      document.getElementById('pr-id').value = p ? p.id : '';
+      document.getElementById('pr-judul').value = p ? p.judul : '';
+      document.getElementById('pr-tanggal').value = p ? (p.tanggal || prestasiTodayLocal()) : prestasiTodayLocal();
+      document.getElementById('pr-isi').value = p ? p.isi : '';
+      document.getElementById('pr-tayang').checked = p ? p.tayang : true;
+
+      prImgBase64 = '';
+      prImgName = '';
+      prImgMime = '';
+      prImgRemove = false;
+      prImgExisting = p && p.gambar ? p.gambar : '';
+      document.getElementById('pr-foto-file').value = '';
+      showPrImgPreview(prImgExisting);
+
+      document.getElementById('modal-prestasi-form').classList.remove('hidden');
+    }
+
+    function closePrestasiForm() {
+      document.getElementById('modal-prestasi-form').classList.add('hidden');
+    }
+
+    function handlePrestasiImageSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) {
+        showToast('Berkas harus berupa foto (JPG, PNG, atau WEBP).', 'error');
+        e.target.value = '';
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Ukuran foto terlalu besar (maksimal 15 MB).', 'error');
+        e.target.value = '';
+        return;
+      }
+      popupCompressImage(file, 1600, 0.85, (data) => {
+        if (!data) { showToast('Foto tidak dapat dibaca. Coba foto lain.', 'error'); return; }
+        prImgBase64 = data;
+        prImgName = 'prestasi_' + file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        prImgMime = 'image/jpeg';
+        prImgRemove = false;
+        showPrImgPreview(data);
+      });
+    }
+
+    function clearPrestasiImage() {
+      prImgBase64 = '';
+      prImgName = '';
+      prImgMime = '';
+      prImgRemove = true;
+      prImgExisting = '';
+      document.getElementById('pr-foto-file').value = '';
+      showPrImgPreview('');
+    }
+
+    async function handleSavePrestasiForm(e) {
+      e.preventDefault();
+      if (!isBackendConnected()) {
+        showToast('Hubungkan Apps Script terlebih dahulu agar berita dapat dilihat siswa.', 'error');
+        return;
+      }
+      const btn = document.getElementById('pr-submit-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      try {
+        const result = await popupApi({
+          action: 'savePrestasi',
+          id: document.getElementById('pr-id').value,
+          judul: document.getElementById('pr-judul').value,
+          isi: document.getElementById('pr-isi').value,
+          tanggal: document.getElementById('pr-tanggal').value,
+          tayang: document.getElementById('pr-tayang').checked,
+          gambarBase64: prImgBase64,
+          gambarName: prImgName,
+          gambarMime: prImgMime,
+          hapusGambar: prImgRemove,
+          penulis: (currentUser && currentUser.nama) ? currentUser.nama : 'Guru BK'
+        });
+        if (result.status === 'success') {
+          prestasiAdminList = result.prestasi || prestasiAdminList;
+          syncPrestasiFromAdmin();
+          closePrestasiForm();
+          showToast(result.message || 'Berita prestasi berhasil disimpan.', 'success');
+        } else {
+          showToast(result.message || 'Gagal menyimpan berita.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke Apps Script: ' + err.toString(), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }
+    }
+
+    async function togglePrestasiTayang(id) {
+      const p = prestasiAdminList.find(x => x.id === id);
+      if (!p) return;
+      if (!isBackendConnected()) { showToast('Apps Script belum terhubung.', 'error'); return; }
+      try {
+        const result = await popupApi({ action: 'togglePrestasi', id: id, tayang: !p.tayang });
+        if (result.status === 'success') {
+          prestasiAdminList = result.prestasi || prestasiAdminList;
+          syncPrestasiFromAdmin();
+          showToast(result.message, 'success');
+        } else {
+          showToast(result.message || 'Gagal mengubah status.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke Apps Script: ' + err.toString(), 'error');
+      }
+    }
+
+    function hapusPrestasi(id) {
+      const p = prestasiAdminList.find(x => x.id === id);
+      if (!p) return;
+      showConfirm(`Hapus berita "${p.judul}"? Tindakan ini tidak dapat dibatalkan.`, async () => {
+        if (!isBackendConnected()) { showToast('Apps Script belum terhubung.', 'error'); return; }
+        try {
+          const result = await popupApi({ action: 'deletePrestasi', id: id });
+          if (result.status === 'success') {
+            prestasiAdminList = result.prestasi || prestasiAdminList.filter(x => x.id !== id);
+            syncPrestasiFromAdmin();
+            showToast(result.message, 'success');
+          } else {
+            showToast(result.message || 'Gagal menghapus berita.', 'error');
+          }
+        } catch (err) {
+          showToast('Gagal terhubung ke Apps Script: ' + err.toString(), 'error');
+        }
+      });
+    }
 
     // =========================================================================
     // ✨ GERAK UI — riak tombol & indikator memuat otomatis pada tombol yang memanggil server
